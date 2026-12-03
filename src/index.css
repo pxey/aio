@@ -1,0 +1,112 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --kanso-bg: #fafafa;
+  --kanso-surface: #ffffff;
+  --kanso-surface-alt: #f3f4f6;
+  --kanso-text: #111315;
+  --kanso-text-muted: #525866;
+  --kanso-border: #e4e7ec;
+  --kanso-accent: #18181b;
+  --kanso-accent-text: #ffffff;
+  --kanso-success: #16a34a;
+  --kanso-warning: #d97706;
+  --kanso-error: #dc2626;
+  --kanso-radius: 8px;
+  --kanso-font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --kanso-font-body: "Public Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --kanso-font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, monospace;
+  --kanso-surface-alpha: 0.96;
+  --kanso-blur: 12px;
+  --kanso-shadow: 0 1px 2px rgba(0, 0, 0, 0.04);
+}
+
+.dark {
+  --kanso-bg: #0f141b;
+  --kanso-surface: #161c24;
+  --kanso-surface-alt: #1e2631;
+  --kanso-text: #f1f5f9;
+  --kanso-text-muted: #94a3b8;
+  --kanso-border: #26303d;
+  --kanso-accent: #f1f5f9;
+  --kanso-accent-text: #0f141b;
+  --kanso-success: #22c55e;
+  --kanso-warning: #f59e0b;
+  --kanso-error: #ef4444;
+  --kanso-shadow: 0 1px 3px rgba(0, 0, 0, 0.35);
+}
+
+html,
+body {
+  background-color: var(--kanso-bg);
+  color: var(--kanso-text);
+  font-family: var(--kanso-font-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-display {
+  font-family: var(--kanso-font-display);
+}
+
+.font-mono,
+code,
+pre,
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+.font-mono {
+  font-family: var(--kanso-font-mono);
+}
+
+.kanso-surface {
+  background-color: color-mix(in srgb, var(--kanso-surface) calc(var(--kanso-surface-alpha) * 100%), transparent);
+  backdrop-filter: blur(var(--kanso-blur));
+  border-color: var(--kanso-border);
+  box-shadow: var(--kanso-shadow);
+}
+
+.kanso-surface-solid {
+  background-color: var(--kanso-surface);
+  border-color: var(--kanso-border);
+}
+
+.kanso-surface-alt {
+  background-color: var(--kanso-surface-alt);
+  border-color: var(--kanso-border);
+}
+
+.kanso-border,
+.kanso-border > :not(:last-child) {
+  border-color: var(--kanso-border);
+}
+
+.kanso-text {
+  color: var(--kanso-text);
+}
+
+.kanso-muted {
+  color: var(--kanso-text-muted);
+}
+
+.kanso-accent-btn {
+  background-color: var(--kanso-accent);
+  color: var(--kanso-accent-text);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
